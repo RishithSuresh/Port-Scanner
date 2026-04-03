@@ -1,322 +1,476 @@
 """
-Application-wide stylesheet — GitHub-dark cybersecurity theme.
+Application-wide stylesheet — Professional deep-navy cybersecurity theme.
 """
 
-# Colour palette
-C_BG        = "#0D1117"
-C_SURFACE   = "#161B22"
-C_CARD      = "#21262D"
-C_BORDER    = "#30363D"
-C_ACCENT    = "#58A6FF"
-C_ACCENT2   = "#1F6FEB"
-C_SUCCESS   = "#3FB950"
-C_WARNING   = "#D29922"
-C_DANGER    = "#F85149"
-C_TEXT      = "#C9D1D9"
-C_TEXT_DIM  = "#8B949E"
-C_SIDEBAR   = "#010409"
+# ── Colour palette ────────────────────────────────────────────────────────────
+C_BG        = "#090D16"   # deepest background
+C_SURFACE   = "#0F1420"   # panel / input background
+C_CARD      = "#141B2B"   # card background
+C_CARD2     = "#1A2338"   # slightly lighter card (hover, alt rows)
+C_BORDER    = "#243048"   # subtle border
+C_BORDER2   = "#2E3F60"   # highlighted border / focus ring
+C_ACCENT    = "#4FA8FF"   # primary electric blue
+C_ACCENT2   = "#1858CC"   # deeper blue
+C_ACCENT_LO = "#4FA8FF22" # translucent accent fill
+C_SUCCESS   = "#2ECC71"   # vivid green
+C_SUCCESS_LO= "#2ECC7122" # translucent green
+C_WARNING   = "#F39C12"   # amber
+C_WARNING_LO= "#F39C1222" # translucent amber
+C_DANGER    = "#E74C3C"   # vivid red
+C_DANGER_LO = "#E74C3C22" # translucent red
+C_PURPLE    = "#9B59B6"   # purple (security / info)
+C_PURPLE_LO = "#9B59B622" # translucent purple
+C_TEXT      = "#D0DCF0"   # primary text (cool white)
+C_TEXT_DIM  = "#637390"   # secondary / placeholder text
+C_SIDEBAR   = "#060910"   # near-black sidebar
 
 STYLESHEET = f"""
-/* ── Global ── */
+/* ═══════════════════════════════════════════════════════
+   NetScan Pro – Professional Deep-Navy Theme
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Global reset ── */
 QWidget {{
     background-color: {C_BG};
     color: {C_TEXT};
-    font-family: 'Segoe UI', Arial, sans-serif;
+    font-family: 'Segoe UI', 'SF Pro Display', Arial, sans-serif;
     font-size: 13px;
     border: none;
     outline: none;
 }}
+QMainWindow {{ background-color: {C_BG}; }}
 
-/* ── Main Window ── */
-QMainWindow {{
-    background-color: {C_BG};
-}}
-
-/* ── Sidebar ── */
+/* ══════════════════════════════════════════════════════
+   SIDEBAR
+   ══════════════════════════════════════════════════════ */
 #sidebar {{
     background-color: {C_SIDEBAR};
     border-right: 1px solid {C_BORDER};
-    min-width: 220px;
-    max-width: 220px;
-}}
-#sidebar_logo_label {{
-    color: {C_ACCENT};
-    font-size: 18px;
-    font-weight: bold;
-    padding: 20px 16px 8px 16px;
-    letter-spacing: 1px;
-}}
-#sidebar_sub_label {{
-    color: {C_TEXT_DIM};
-    font-size: 10px;
-    padding: 0 16px 20px 16px;
-    letter-spacing: 2px;
+    min-width: 230px;
+    max-width: 230px;
 }}
 
-/* ── Nav Buttons ── */
+/* ── Nav buttons ── */
 QPushButton#nav_btn {{
     text-align: left;
-    padding: 12px 16px;
+    padding: 13px 20px;
     border: none;
+    border-left: 3px solid transparent;
     border-radius: 0px;
     color: {C_TEXT_DIM};
     background: transparent;
     font-size: 13px;
     font-weight: 500;
+    letter-spacing: 0.3px;
 }}
 QPushButton#nav_btn:hover {{
     background-color: {C_CARD};
     color: {C_TEXT};
+    border-left: 3px solid {C_BORDER2};
 }}
 QPushButton#nav_btn[active="true"] {{
     background-color: {C_CARD};
     color: {C_ACCENT};
     border-left: 3px solid {C_ACCENT};
+    font-weight: 600;
 }}
 
-/* ── Content area ── */
-#content_area {{
-    background-color: {C_BG};
+/* ══════════════════════════════════════════════════════
+   SECURITY STRIP  (top of content area)
+   ══════════════════════════════════════════════════════ */
+#security_strip {{
+    background-color: {C_SURFACE};
+    border-bottom: 1px solid {C_BORDER};
+    min-height: 38px;
+    max-height: 38px;
+}}
+#security_strip_label {{
+    color: {C_SUCCESS};
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    background: transparent;
 }}
 
-/* ── Cards ── */
+/* ══════════════════════════════════════════════════════
+   CONTENT AREA
+   ══════════════════════════════════════════════════════ */
+#content_area {{ background-color: {C_BG}; }}
+
+/* ══════════════════════════════════════════════════════
+   CARDS
+   ══════════════════════════════════════════════════════ */
 QFrame#card {{
     background-color: {C_CARD};
     border: 1px solid {C_BORDER};
+    border-radius: 10px;
+}}
+QFrame#accent_card {{
+    background-color: {C_CARD};
+    border: 1px solid {C_BORDER};
+    border-left: 4px solid {C_ACCENT};
+    border-radius: 10px;
+}}
+QFrame#success_card {{
+    background-color: {C_CARD};
+    border: 1px solid {C_BORDER};
+    border-left: 4px solid {C_SUCCESS};
+    border-radius: 10px;
+}}
+QFrame#warning_card {{
+    background-color: {C_CARD};
+    border: 1px solid {C_BORDER};
+    border-left: 4px solid {C_WARNING};
+    border-radius: 10px;
+}}
+QFrame#danger_card {{
+    background-color: {C_CARD};
+    border: 1px solid {C_BORDER};
+    border-left: 4px solid {C_DANGER};
+    border-radius: 10px;
+}}
+QFrame#security_card {{
+    background-color: {C_CARD};
+    border: 1px solid {C_SUCCESS};
+    border-left: 4px solid {C_SUCCESS};
+    border-radius: 10px;
+}}
+QFrame#info_banner {{
+    background-color: {C_SURFACE};
+    border: 1px solid {C_BORDER};
+    border-left: 4px solid {C_ACCENT};
+    border-radius: 8px;
+}}
+QFrame#blocked_banner {{
+    background-color: {C_DANGER_LO};
+    border: 1px solid {C_DANGER};
+    border-left: 4px solid {C_DANGER};
     border-radius: 8px;
 }}
 QLabel#card_value {{
-    font-size: 28px;
-    font-weight: bold;
-    color: {C_ACCENT};
+    font-size: 32px;
+    font-weight: 700;
 }}
 QLabel#card_label {{
-    font-size: 11px;
+    font-size: 10px;
     color: {C_TEXT_DIM};
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
 }}
 
-/* ── Section headers ── */
+/* ══════════════════════════════════════════════════════
+   SECTION HEADERS
+   ══════════════════════════════════════════════════════ */
 QLabel#section_title {{
-    font-size: 20px;
-    font-weight: bold;
+    font-size: 22px;
+    font-weight: 700;
     color: {C_TEXT};
-    padding: 0 0 4px 0;
+    letter-spacing: -0.3px;
 }}
 QLabel#section_sub {{
     font-size: 12px;
     color: {C_TEXT_DIM};
+    letter-spacing: 0.2px;
+}}
+QLabel#sys_key {{
+    font-size: 11px;
+    font-weight: 600;
+    color: {C_TEXT_DIM};
+    letter-spacing: 1px;
+}}
+QLabel#sys_val {{
+    font-size: 12px;
+    font-weight: 500;
+    color: {C_TEXT};
 }}
 
-/* ── Input fields ── */
+/* ══════════════════════════════════════════════════════
+   INPUT FIELDS
+   ══════════════════════════════════════════════════════ */
 QLineEdit, QSpinBox, QComboBox {{
     background-color: {C_SURFACE};
     border: 1px solid {C_BORDER};
-    border-radius: 6px;
-    padding: 8px 12px;
+    border-radius: 7px;
+    padding: 9px 13px;
     color: {C_TEXT};
     font-size: 13px;
     selection-background-color: {C_ACCENT2};
+    min-height: 20px;
 }}
 QLineEdit:focus, QSpinBox:focus, QComboBox:focus {{
     border: 1px solid {C_ACCENT};
+    background-color: {C_CARD2};
+}}
+QLineEdit:disabled, QSpinBox:disabled, QComboBox:disabled {{
+    color: {C_TEXT_DIM};
+    background-color: {C_SURFACE};
+    border-color: {C_BORDER};
 }}
 QComboBox::drop-down {{
     border: none;
-    width: 28px;
+    width: 30px;
+    subcontrol-position: right center;
+}}
+QComboBox::down-arrow {{
+    width: 10px;
+    height: 10px;
 }}
 QComboBox QAbstractItemView {{
     background-color: {C_CARD};
-    border: 1px solid {C_BORDER};
+    border: 1px solid {C_BORDER2};
+    border-radius: 6px;
     selection-background-color: {C_ACCENT2};
     color: {C_TEXT};
     padding: 4px;
+    outline: none;
 }}
 
-/* ── Buttons ── */
+/* ══════════════════════════════════════════════════════
+   BUTTONS
+   ══════════════════════════════════════════════════════ */
 QPushButton#primary_btn {{
     background-color: {C_ACCENT2};
-    color: white;
-    border-radius: 6px;
-    padding: 9px 20px;
-    font-weight: bold;
+    color: #FFFFFF;
+    border-radius: 7px;
+    padding: 10px 22px;
+    font-weight: 700;
     font-size: 13px;
-    min-width: 100px;
+    letter-spacing: 0.3px;
+    min-width: 110px;
 }}
-QPushButton#primary_btn:hover {{ background-color: {C_ACCENT}; }}
-QPushButton#primary_btn:pressed {{ background-color: #1158C7; }}
-QPushButton#primary_btn:disabled {{ background-color: {C_BORDER}; color: {C_TEXT_DIM}; }}
+QPushButton#primary_btn:hover {{
+    background-color: {C_ACCENT};
+}}
+QPushButton#primary_btn:pressed {{
+    background-color: #0E44A8;
+}}
+QPushButton#primary_btn:disabled {{
+    background-color: {C_BORDER};
+    color: {C_TEXT_DIM};
+}}
 
 QPushButton#danger_btn {{
-    background-color: #6E1313;
-    color: white;
-    border-radius: 6px;
-    padding: 9px 20px;
-    font-weight: bold;
+    background-color: #5C1111;
+    color: #FFFFFF;
+    border-radius: 7px;
+    padding: 10px 22px;
+    font-weight: 700;
     font-size: 13px;
+    border: 1px solid {C_DANGER};
 }}
 QPushButton#danger_btn:hover {{ background-color: {C_DANGER}; }}
+QPushButton#danger_btn:disabled {{ background-color: {C_BORDER}; color: {C_TEXT_DIM}; border-color: {C_BORDER}; }}
+
+QPushButton#success_btn {{
+    background-color: #0D4A28;
+    color: #FFFFFF;
+    border-radius: 7px;
+    padding: 10px 22px;
+    font-weight: 700;
+    font-size: 13px;
+    border: 1px solid {C_SUCCESS};
+}}
+QPushButton#success_btn:hover {{ background-color: {C_SUCCESS}; color: #000; }}
 
 QPushButton#ghost_btn {{
     background-color: transparent;
     color: {C_TEXT_DIM};
     border: 1px solid {C_BORDER};
-    border-radius: 6px;
-    padding: 8px 16px;
+    border-radius: 7px;
+    padding: 9px 18px;
     font-size: 13px;
 }}
-QPushButton#ghost_btn:hover {{ border-color: {C_ACCENT}; color: {C_ACCENT}; }}
+QPushButton#ghost_btn:hover {{
+    border-color: {C_ACCENT};
+    color: {C_ACCENT};
+    background-color: {C_ACCENT_LO};
+}}
 
-/* ── Progress Bar ── */
+/* ══════════════════════════════════════════════════════
+   PROGRESS BAR
+   ══════════════════════════════════════════════════════ */
 QProgressBar {{
     background-color: {C_SURFACE};
     border: 1px solid {C_BORDER};
-    border-radius: 4px;
-    height: 8px;
+    border-radius: 6px;
+    height: 18px;
     text-align: center;
     font-size: 11px;
+    font-weight: 600;
     color: {C_TEXT};
 }}
 QProgressBar::chunk {{
     background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-        stop:0 {C_ACCENT2}, stop:1 {C_ACCENT});
-    border-radius: 4px;
+        stop:0 {C_ACCENT2},
+        stop:0.5 {C_ACCENT},
+        stop:1 #74C0FF);
+    border-radius: 6px;
 }}
 
-/* ── Table ── */
+/* ══════════════════════════════════════════════════════
+   TABLE
+   ══════════════════════════════════════════════════════ */
 QTableWidget {{
     background-color: {C_SURFACE};
     gridline-color: {C_BORDER};
     border: 1px solid {C_BORDER};
-    border-radius: 6px;
+    border-radius: 8px;
     alternate-background-color: {C_CARD};
     selection-background-color: {C_ACCENT2};
+    selection-color: #FFFFFF;
 }}
 QTableWidget::item {{
-    padding: 6px 10px;
+    padding: 8px 12px;
+    border: none;
+}}
+QTableWidget::item:selected {{
+    background-color: {C_ACCENT2};
+    color: #FFFFFF;
+}}
+QTableWidget::item:hover {{
+    background-color: {C_CARD2};
 }}
 QHeaderView::section {{
     background-color: {C_CARD};
     color: {C_TEXT_DIM};
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    padding: 8px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 10px 12px;
     border: none;
-    border-bottom: 1px solid {C_BORDER};
+    border-bottom: 2px solid {C_BORDER2};
     text-transform: uppercase;
 }}
+QHeaderView::section:hover {{
+    background-color: {C_CARD2};
+    color: {C_TEXT};
+}}
 
-/* ── Scroll bars ── */
+/* ══════════════════════════════════════════════════════
+   SCROLL BARS
+   ══════════════════════════════════════════════════════ */
 QScrollBar:vertical {{
-    background: {C_SURFACE};
-    width: 8px;
-    border-radius: 4px;
+    background: transparent;
+    width: 7px;
+    margin: 0;
 }}
 QScrollBar::handle:vertical {{
-    background: {C_BORDER};
-    border-radius: 4px;
-    min-height: 20px;
+    background: {C_BORDER2};
+    border-radius: 3px;
+    min-height: 24px;
 }}
 QScrollBar::handle:vertical:hover {{ background: {C_TEXT_DIM}; }}
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0; }}
-
 QScrollBar:horizontal {{
-    background: {C_SURFACE};
-    height: 8px;
-    border-radius: 4px;
+    background: transparent;
+    height: 7px;
 }}
 QScrollBar::handle:horizontal {{
-    background: {C_BORDER};
-    border-radius: 4px;
+    background: {C_BORDER2};
+    border-radius: 3px;
 }}
+QScrollBar::handle:horizontal:hover {{ background: {C_TEXT_DIM}; }}
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {{ width: 0; }}
 
-/* ── Status bar ── */
+/* ══════════════════════════════════════════════════════
+   STATUS BAR
+   ══════════════════════════════════════════════════════ */
 QStatusBar {{
     background-color: {C_SIDEBAR};
     color: {C_TEXT_DIM};
     border-top: 1px solid {C_BORDER};
     font-size: 11px;
-    padding: 2px 8px;
+    padding: 2px 10px;
 }}
+QStatusBar::item {{ border: none; }}
 
-/* ── CheckBox ── */
+/* ══════════════════════════════════════════════════════
+   CHECKBOX
+   ══════════════════════════════════════════════════════ */
 QCheckBox {{
     color: {C_TEXT};
-    spacing: 6px;
+    spacing: 8px;
+    font-size: 13px;
 }}
 QCheckBox::indicator {{
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
     border-radius: 4px;
-    border: 1px solid {C_BORDER};
+    border: 1px solid {C_BORDER2};
     background: {C_SURFACE};
 }}
 QCheckBox::indicator:checked {{
     background: {C_ACCENT2};
     border-color: {C_ACCENT};
 }}
+QCheckBox::indicator:hover {{
+    border-color: {C_ACCENT};
+}}
 
-/* ── Tooltip ── */
+/* ══════════════════════════════════════════════════════
+   TOOLTIP
+   ══════════════════════════════════════════════════════ */
 QToolTip {{
-    background-color: {C_CARD};
+    background-color: {C_CARD2};
     color: {C_TEXT};
-    border: 1px solid {C_BORDER};
-    border-radius: 4px;
-    padding: 4px 8px;
-}}
-
-/* ── Tab widget ── */
-QTabWidget::pane {{
-    border: 1px solid {C_BORDER};
+    border: 1px solid {C_BORDER2};
     border-radius: 6px;
-    background: {C_SURFACE};
-}}
-QTabBar::tab {{
-    background: {C_CARD};
-    color: {C_TEXT_DIM};
-    padding: 8px 16px;
-    border-top-left-radius: 4px;
-    border-top-right-radius: 4px;
-    margin-right: 2px;
-}}
-QTabBar::tab:selected {{
-    color: {C_ACCENT};
-    border-bottom: 2px solid {C_ACCENT};
-    background: {C_SURFACE};
+    padding: 5px 10px;
+    font-size: 12px;
 }}
 
-/* ── Splitter ── */
-QSplitter::handle {{ background: {C_BORDER}; }}
-
-/* ── Group Box ── */
+/* ══════════════════════════════════════════════════════
+   GROUP BOX
+   ══════════════════════════════════════════════════════ */
 QGroupBox {{
     color: {C_TEXT_DIM};
     border: 1px solid {C_BORDER};
-    border-radius: 6px;
-    margin-top: 12px;
-    padding-top: 8px;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    border-radius: 8px;
+    margin-top: 14px;
+    padding-top: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
 }}
 QGroupBox::title {{
     subcontrol-origin: margin;
-    left: 10px;
-    padding: 0 4px;
+    left: 12px;
+    padding: 0 6px;
     color: {C_TEXT_DIM};
+    background-color: {C_BG};
+}}
+
+/* ══════════════════════════════════════════════════════
+   SPLITTER
+   ══════════════════════════════════════════════════════ */
+QSplitter::handle {{ background: {C_BORDER}; width: 1px; height: 1px; }}
+
+/* ══════════════════════════════════════════════════════
+   MESSAGE BOX
+   ══════════════════════════════════════════════════════ */
+QMessageBox {{
+    background-color: {C_CARD};
+}}
+QMessageBox QLabel {{
+    color: {C_TEXT};
+    font-size: 13px;
 }}
 """
 
 
-def badge_style(color: str) -> str:
+# ── Helper functions ─────────────────────────────────────────────────────────
+
+def badge_style(color: str, size: int = 11) -> str:
     return (
         f"background-color: {color}22; color: {color}; "
-        f"border: 1px solid {color}; border-radius: 4px; "
-        f"padding: 2px 8px; font-size: 11px; font-weight: bold;"
+        f"border: 1px solid {color}; border-radius: 5px; "
+        f"padding: 3px 10px; font-size: {size}px; font-weight: 700; "
+        f"letter-spacing: 0.5px;"
     )
 
 
 OPEN_BADGE   = badge_style(C_SUCCESS)
 CLOSED_BADGE = badge_style(C_TEXT_DIM)
 FILTER_BADGE = badge_style(C_WARNING)
+LOCK_BADGE   = badge_style(C_SUCCESS, size=10)
+BLOCK_BADGE  = badge_style(C_DANGER,  size=10)
